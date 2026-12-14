@@ -1,11 +1,12 @@
 import React from 'react';
 import {Menu} from 'antd';
 import {FileSearchOutlined, TeamOutlined, CarOutlined,LeftCircleOutlined,DownCircleOutlined,RightCircleOutlined} from '@ant-design/icons';
-import {Link} from 'react-router-dom';
+import {Link, useLocation} from 'react-router-dom';
 import classes from "../../components/sidebar/Sidebar.module.scss";
 import {useUserData} from "../../hooksState/UserContext.jsx";
 const Sidebar = () => {
     const {userData} = useUserData();
+    const {pathname} = useLocation();
 
     const items = [
         {
@@ -54,8 +55,13 @@ const Sidebar = () => {
         return false;
     });
 
+    // Highlight the item that matches the current page (no item on the home page).
+    const paths = {'1': '/clients', '2': '/vehicles', '3': '/reservations', '4': '/clients/reservations',
+        '5': '/previous/reservations', '6': '/current/reservations', '7': '/future/reservations'};
+    const selectedKeys = Object.keys(paths).filter(key => pathname === paths[key]);
+
     return (
-        <Menu className={classes["menu"]} mode="inline" defaultSelectedKeys={['1']} items={filteredItems} />
+        <Menu className={classes["menu"]} mode="inline" selectedKeys={selectedKeys} items={filteredItems} />
     );
 
 }
