@@ -6,7 +6,7 @@ const useCountries = () => {
         () => countryService.getAll(),
         {
             enabled: true,
-            initialData: [],
+            staleTime: Infinity,
         }
     );
 

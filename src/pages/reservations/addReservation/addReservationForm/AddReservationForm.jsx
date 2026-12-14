@@ -41,11 +41,11 @@ const AddReservationForm = ({vehicle, close}) => {
         () => cityService.getAll(),
         {
             enabled: true,
-            initialData: [],
+            staleTime: Infinity,
         }
     );
 
-    const cityOptions = cities.map(city => ({
+    const cityOptions = (cities || []).map(city => ({
         value: city.id,
         label: city.name,
     }));

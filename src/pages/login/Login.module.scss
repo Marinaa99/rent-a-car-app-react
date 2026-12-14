@@ -101,3 +101,17 @@
   }
 }
 
+
+.demo-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(250, 187, 24, 0.12);
+  border: 1px dashed rgba(250, 187, 24, 0.7);
+  font-size: 13px;
+  line-height: 1.4;
+  strong { font-size: 14px; }
+}

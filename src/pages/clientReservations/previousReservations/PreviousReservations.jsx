@@ -23,7 +23,7 @@ const PreviousReservations = () => {
     useEffect(() => {
         if (!isLoading && reservations) {
             const now = moment();
-            setPreviousReservations(reservations.filter(r => moment(r.date_from).isAfter(now)));
+            setPreviousReservations(reservations.filter(r => moment(r.date_to).isBefore(now)));
         }
     }, [reservations, isLoading]);
 

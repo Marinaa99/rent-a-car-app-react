@@ -21,7 +21,7 @@ const ReservationForm = ({id, close, editMode}) => {
         return reservationService.get(id)
             .then(res => {
                 console.log("API Response:", res);
-                reset(res)
+                reset({...res, pickup_location: res.pickup_location_id, drop_off_location: res.drop_off_location_id})
                 return res
             })
             .catch(err => {
@@ -43,7 +43,7 @@ const ReservationForm = ({id, close, editMode}) => {
         () => cityService.getAll(),
         {
             enabled: true,
-            initialData: [],
+            staleTime: Infinity,
         }
     );
 
@@ -78,8 +78,8 @@ const ReservationForm = ({id, close, editMode}) => {
                 date_from: watch('date_from'),
                 date_to: watch('date_to'),
                 daily_rate: reservationData.vehicle.daily_rate,
-                pickup_location: reservationData.pickup_location.id,
-                drop_off_location: reservationData.drop_off_location.id,
+                pickup_location: reservationData.pickup_location_id,
+                drop_off_location: reservationData.drop_off_location_id,
             };
             const price = calculateTotalPrice(formData);
             setComputedPrice(price);
@@ -100,11 +100,11 @@ const ReservationForm = ({id, close, editMode}) => {
     };
     const onSubmit = (formData) => {
         formData.pickup_location = typeof formData.pickup_location === "string"
-            ? reservationData.pickup_location.id
+            ? reservationData.pickup_location_id
             : formData.pickup_location;
 
         formData.drop_off_location = typeof formData.drop_off_location === "string"
-            ? reservationData.drop_off_location.id
+            ? reservationData.drop_off_location_id
             : formData.drop_off_location;
         formData.date_from = moment(formData.date_from).format('YYYY-MM-DD');
         formData.date_to = moment(formData.date_to).format('YYYY-MM-DD');

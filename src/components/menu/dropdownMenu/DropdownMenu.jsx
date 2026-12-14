@@ -51,18 +51,18 @@ const DropdownMenu = ({userData, openClientForm, openVehicleForm, logout}) => {
     return (
         <>
 
-            <Space>
-                <Avatar style={{backgroundColor:"#FABB18"}} icon={<UserOutlined/>}/>
-                <span>{userData?.first_name} {userData?.last_name}</span>
-                <Dropdown
-                    menu={{items}}
-                    placement="bottom"
-                >
-                    <a className="ant-dropdown-link" onClick={(e) => e.preventDefault()}>
+            <Dropdown
+                menu={{items}}
+                placement="bottomRight"
+            >
+                <a className="ant-dropdown-link" onClick={(e) => e.preventDefault()} style={{color: "inherit"}}>
+                    <Space>
+                        <Avatar style={{backgroundColor:"#FABB18"}} icon={<UserOutlined/>}/>
+                        <span>{userData?.first_name} {userData?.last_name}</span>
                         <DownOutlined style={{color:"#FABB18"}}/>
-                    </a>
-                </Dropdown>
-            </Space>
+                    </Space>
+                </a>
+            </Dropdown>
         </>
     );
 

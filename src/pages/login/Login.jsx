@@ -15,6 +15,8 @@ import classes from "./Login.module.scss";
 import LoginFieldsForm from "./loginForm/LoginFieldsForm.jsx";
 import {LoginFormSchema} from "./loginForm/LoginFormSchema.js";
 import car from "../../assets/images/car.png"
+import {DEMO_MODE} from "../../config/requestInstance.js";
+import {DEMO_USERS} from "../../demo/mockApi.js";
 
 
 
@@ -59,6 +61,13 @@ const Login = () => {
                 <div className={classes["form-container"]}>
                     <h2 className={classes["title"]}>Login your account</h2>
                     <p className={classes["description"]}>Since this is your first trip, you'll need to provide us with some information before you can check out.</p>
+                    {DEMO_MODE && (
+                        <div className={classes["demo-box"]}>
+                            <strong>Demo accounts</strong>
+                            <span>Admin: {DEMO_USERS.admin.email} / {DEMO_USERS.admin.password}</span>
+                            <span>Client: {DEMO_USERS.client.email} / {DEMO_USERS.client.password}</span>
+                        </div>
+                    )}
                     <LoginFieldsForm
                         control={control}
                         errors={errors}

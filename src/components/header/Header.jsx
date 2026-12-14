@@ -1,5 +1,4 @@
 import React from 'react';
-import {Menu} from 'antd';
 import {useUserData} from "../../hooksState/UserContext.jsx";
 import DropdownMenu from "../../components/menu/dropdownMenu/DropdownMenu.jsx";
 import ClientForm from "../../pages/clients/clientForm/ClientForm.jsx";
@@ -33,29 +32,18 @@ const Header = () => {
         navigate("/vehicles");
     }
 
-    const menuItems = [
-        {
-            label: <img className={classes["logo"]}
-                        src={logo} alt="logo"
-            />,
-            key: "logo",
-
-        },
-        {
-            label: <DropdownMenu
-                className={classes["dropdown"]}
+    // A plain flex bar instead of antd <Menu>: nesting the dropdown inside a
+    // horizontal Menu made the menu re-measure on hover, which caused flicker.
+    return (
+        <header className={classes["header"]}>
+            <img className={classes["logo"]} src={logo} alt="logo"/>
+            <DropdownMenu
                 userData={userData}
                 openClientForm={openClientForm}
                 openVehicleForm={openVehicleForm}
                 logout={logout}
-            />,
-            key: "user-dropdown"
-        }
-    ];
-
-    return (
-        <Menu className={classes["header"]} mode="horizontal" items={menuItems}/>
-
+            />
+        </header>
     );
 };
 
